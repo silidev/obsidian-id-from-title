@@ -1,0 +1,9 @@
+{
+  "id": "idFromTitle",
+  "name": "idFromTitle",
+  "version": "1.0.0",
+  "minAppVersion": "1.1.0",
+  "description": "Generates a URL-friendly camelCase id property in the active note's YAML frontmatter from its title.",
+  "author": "Helge Tobias Kosuch",
+  "isDesktopOnly": false
+}
