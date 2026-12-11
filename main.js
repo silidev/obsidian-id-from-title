@@ -102,20 +102,20 @@ class IdFromTitlePlugin extends Plugin {
     async handleGenerateId() {
         const file = this.app.workspace.getActiveFile();
         if (!file) {
-            new Notice('idFromTitle: No active note.');
+            new Notice('id-from-title: No active note.');
             return;
         }
 
         const cachedFrontmatter = this.app.metadataCache.getFileCache(file)?.frontmatter;
         const cachedExisting = findExistingId(cachedFrontmatter);
         if (cachedExisting) {
-            new Notice(`idFromTitle: Note already has an id (${cachedExisting.value}).`);
+            new Notice(`id-from-title: Note already has an id (${cachedExisting.value}).`);
             return;
         }
 
         const newId = generateIdFromTitle(file.basename);
         if (!newId) {
-            new Notice('idFromTitle: Could not generate a valid id from note title.');
+            new Notice('id-from-title: Could not generate a valid id from note title.');
             return;
         }
 
@@ -131,15 +131,15 @@ class IdFromTitlePlugin extends Plugin {
             });
 
             if (existingInFile) {
-                new Notice(`idFromTitle: Note already has an id (${existingInFile.value}).`);
+                new Notice(`id-from-title: Note already has an id (${existingInFile.value}).`);
                 return;
             }
 
-            new Notice(`idFromTitle: Set id to "${newId}".`);
+            new Notice(`id-from-title: Set id to "${newId}".`);
         } catch (err) {
-            console.error('idFromTitle error:', err);
+            console.error('id-from-title error:', err);
             const message = err instanceof Error ? err.message : String(err);
-            new Notice(`idFromTitle: Failed to set id (${message}).`);
+            new Notice(`id-from-title: Failed to set id (${message}).`);
         }
     }
 }

@@ -126,7 +126,7 @@ async function testHandleGenerateId_NoActiveFile() {
 
     await plugin.handleGenerateId();
     assertEquals(getProcessCalls(), 0, fnName);
-    assertEquals(MockNotice.notices, ['idFromTitle: No active note.'], fnName);
+    assertEquals(MockNotice.notices, ['id-from-title: No active note.'], fnName);
 }
 
 async function testHandleGenerateId_ExistingIdInCache() {
@@ -139,7 +139,7 @@ async function testHandleGenerateId_ExistingIdInCache() {
 
     await plugin.handleGenerateId();
     assertEquals(getProcessCalls(), 0, fnName);
-    assertEquals(MockNotice.notices, ['idFromTitle: Note already has an id (existingId).'], fnName);
+    assertEquals(MockNotice.notices, ['id-from-title: Note already has an id (existingId).'], fnName);
 }
 
 async function testHandleGenerateId_StaleCacheExistingIdInFile() {
@@ -154,7 +154,7 @@ async function testHandleGenerateId_StaleCacheExistingIdInFile() {
     await plugin.handleGenerateId();
     assertEquals(getProcessCalls(), 1, fnName);
     assertEquals(fileFrontmatter.id, 'realExistingId', fnName);
-    assertEquals(MockNotice.notices, ['idFromTitle: Note already has an id (realExistingId).'], fnName);
+    assertEquals(MockNotice.notices, ['id-from-title: Note already has an id (realExistingId).'], fnName);
 }
 
 async function testHandleGenerateId_EmptyIdOverwritten() {
@@ -169,7 +169,7 @@ async function testHandleGenerateId_EmptyIdOverwritten() {
     await plugin.handleGenerateId();
     assertEquals(getProcessCalls(), 1, fnName);
     assertEquals(fileFrontmatter.id, 'meinTitel', fnName);
-    assertEquals(MockNotice.notices, ['idFromTitle: Set id to "meinTitel".'], fnName);
+    assertEquals(MockNotice.notices, ['id-from-title: Set id to "meinTitel".'], fnName);
 }
 
 async function testHandleGenerateId_CleanNote() {
@@ -184,7 +184,7 @@ async function testHandleGenerateId_CleanNote() {
     await plugin.handleGenerateId();
     assertEquals(getProcessCalls(), 1, fnName);
     assertEquals(fileFrontmatter.id, 'strasseNachMuenchen', fnName);
-    assertEquals(MockNotice.notices, ['idFromTitle: Set id to "strasseNachMuenchen".'], fnName);
+    assertEquals(MockNotice.notices, ['id-from-title: Set id to "strasseNachMuenchen".'], fnName);
 }
 
 async function testHandleGenerateId_SymbolsOnlyTitle() {
@@ -199,7 +199,7 @@ async function testHandleGenerateId_SymbolsOnlyTitle() {
     assertEquals(getProcessCalls(), 0, fnName);
     assertEquals(
         MockNotice.notices,
-        ['idFromTitle: Could not generate a valid id from note title.'],
+        ['id-from-title: Could not generate a valid id from note title.'],
         fnName
     );
 }
@@ -218,7 +218,7 @@ async function runAllTests() {
     await testHandleGenerateId_EmptyIdOverwritten();
     await testHandleGenerateId_CleanNote();
     await testHandleGenerateId_SymbolsOnlyTitle();
-    console.log('All idFromTitle tests passed!');
+    console.log('All id-from-title tests passed!');
 }
 
 runAllTests().catch((err) => {
